@@ -26,7 +26,7 @@ class AdminPanelProvider extends PanelProvider
     {
         return $panel
             // ->spa()
-            ->brandName('Finance')
+            ->brandName('e-Library')
             ->databaseTransactions()
             ->databaseNotifications()
             // ->unsavedChangesAlerts()

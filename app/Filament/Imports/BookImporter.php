@@ -2,15 +2,15 @@
 
 namespace App\Filament\Imports;
 
-use App\Models\Contact;
+use App\Models\Book;
 use Filament\Actions\Imports\ImportColumn;
 use Filament\Actions\Imports\Importer;
 use Filament\Actions\Imports\Models\Import;
 use Illuminate\Support\Number;
 
-class ContactImporter extends Importer
+class BookImporter extends Importer
 {
-    protected static ?string $model = Contact::class;
+    protected static ?string $model = Book::class;
 
     public static function getColumns(): array
     {
@@ -21,37 +21,32 @@ class ContactImporter extends Importer
             ImportColumn::make('name')
                 ->requiredMapping()
                 ->rules(['required', 'max:255']),
-            ImportColumn::make('address'),
-            ImportColumn::make('phone')
+            ImportColumn::make('edition')
                 ->rules(['max:255']),
-            ImportColumn::make('mobile')
+            ImportColumn::make('author')
                 ->rules(['max:255']),
-            ImportColumn::make('email')
+            ImportColumn::make('isbn')
                 ->rules(['max:255']),
-            ImportColumn::make('tax_id')
-                ->rules(['max:255']),
-            ImportColumn::make('tax_name')
-                ->rules(['max:255']),
-            ImportColumn::make('top')
-                ->rules(['max:255']),
-            ImportColumn::make('credit_limit')
-                ->rules(['max:255']),
-            ImportColumn::make('note'),
-            ImportColumn::make('is_active')
+            ImportColumn::make('publication_year'),
+            ImportColumn::make('publisher')
                 ->requiredMapping()
-                ->boolean()
-                ->rules(['required', 'boolean']),
+                ->relationship(resolveUsing: 'name')
+                ->rules(['required']),
+            ImportColumn::make('cover')
+                ->rules(['max:255']),
         ];
     }
 
-    public function resolveRecord(): Contact
+    public function resolveRecord(): Book
     {
-        return new Contact();
+        return Book::firstOrNew([
+            'code' => $this->data['code'],
+        ]);
     }
 
     public static function getCompletedNotificationBody(Import $import): string
     {
-        $body = 'Your contact import has completed and ' . Number::format($import->successful_rows) . ' ' . str('row')->plural($import->successful_rows) . ' imported.';
+        $body = 'Your book import has completed and ' . Number::format($import->successful_rows) . ' ' . str('row')->plural($import->successful_rows) . ' imported.';
 
         if ($failedRowsCount = $import->getFailedRowsCount()) {
             $body .= ' ' . Number::format($failedRowsCount) . ' ' . str('row')->plural($failedRowsCount) . ' failed to import.';

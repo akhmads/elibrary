@@ -11,8 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('returnings', function (Blueprint $table) {
+        Schema::create('inventories', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('library_id')->index()->constrained();
+            $table->foreignId('book_id')->index()->constrained();
+            $table->foreignId('total')->default(0);
+            $table->foreignId('total_loaned')->default(0);
             $table->timestamps();
         });
     }
@@ -22,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('returnings');
+        Schema::dropIfExists('inventories');
     }
 };

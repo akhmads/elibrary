@@ -11,8 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('lendings', function (Blueprint $table) {
+        Schema::create('book_categories', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('book_id')
+                ->index()
+                ->constrained()
+                ->onDeleteCascade();
+            $table->foreignId('category_id')
+                ->index()
+                ->constrained()
+                ->onDeleteCascade();
             $table->timestamps();
         });
     }
@@ -22,6 +30,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('lendings');
+        Schema::dropIfExists('book_categories');
     }
 };
